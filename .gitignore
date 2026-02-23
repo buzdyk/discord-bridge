@@ -1,0 +1,5 @@
+.env
+config.yaml
+node_modules/
+.wrangler/
+proxy/dist/

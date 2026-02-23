@@ -1,4 +1,4 @@
-# Discord Poster — Specification
+# Discord Bridge — Specification
 
 ## Overview
 
@@ -136,7 +136,7 @@ Secrets and settings are stored locally. The user chooses one of two formats:
 # .env (gitignored)
 DISCORD_BOT_TOKEN=your-bot-token
 DISCORD_GUILD_ID=123456789
-WORKER_URL=https://discord-poster.<your-subdomain>.workers.dev
+WORKER_URL=https://discord-bridge.<your-subdomain>.workers.dev
 WORKER_SHARED_SECRET=a-random-secret
 ```
 
@@ -149,7 +149,7 @@ discord:
   guild_id: "123456789"
 
 worker:
-  url: "https://discord-poster.<your-subdomain>.workers.dev"
+  url: "https://discord-bridge.<your-subdomain>.workers.dev"
   shared_secret: "a-random-secret"
 ```
 
@@ -183,7 +183,7 @@ The user needs a Discord bot with the following:
 ## Project Structure
 
 ```
-discord-poster/
+discord-bridge/
 ├── docs/
 │   ├── spec.md               # this file
 │   ├── features/
@@ -198,8 +198,13 @@ discord-poster/
 │   ├── wrangler.toml
 │   ├── tsconfig.json
 │   └── package.json
-├── skill/                    # Claude Code skill definition
-│   └── skill.md              # Skill prompt / definition
+├── skills/                   # Claude Code skill definitions
+│   ├── discord-post/
+│   │   └── SKILL.md
+│   ├── discord-activity/
+│   │   └── SKILL.md
+│   └── discord-discover/
+│       └── SKILL.md
 ├── config.example.yaml       # Example config (committed)
 └── .gitignore
 ```

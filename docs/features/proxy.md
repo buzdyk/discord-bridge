@@ -25,9 +25,13 @@ Send a message to a Discord channel. Accepts `channel_id`, `content`, and option
 
 Fetch recent messages from a channel. Accepts `channel_id`, optional `limit` (default 50, max 100), and optional `before` for pagination.
 
-### `GET /api/channels` (planned)
+### `GET /api/guilds`
 
-List text channels in a guild. Accepts `guild_id`.
+List guilds the bot is a member of. Returns `{ guilds: [{ id, name }] }`.
+
+### `GET /api/channels`
+
+List text channels in a guild. Accepts `guild_id`. Returns `{ guild_id, channels: [{ id, name, type }] }`.
 
 ## Security
 

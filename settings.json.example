@@ -1,0 +1,7 @@
+{
+  "env": {
+    "DISCORD_PROXY_URL": "https://discord-bridge-proxy.<your-subdomain>.workers.dev",
+    "DISCORD_PROXY_SECRET": "<shared secret>",
+    "DISCORD_BOT_TOKEN": "<discord bot token>"
+  }
+}

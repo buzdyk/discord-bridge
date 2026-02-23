@@ -1,6 +1,6 @@
 # Claude Skill
 
-The local side of Discord Poster. Runs inside Claude Code and provides the user-facing commands.
+The local side of Discord Bridge. Runs inside Claude Code and provides the user-facing commands.
 
 ## Commands
 
@@ -21,17 +21,22 @@ Fetch and display recent messages from a channel.
 - Formatted as a readable digest — not raw JSON.
 - Paginate backward through history to go further back.
 
-### Channel discovery (planned)
+### Discovery
 
-List available channels by name and ID so you don't need to look them up manually. Usable as a lookup step before posting or reading activity.
+List guilds and channels the bot has access to.
+
+- Guilds fetched via `/api/guilds`, channels via `/api/channels`.
+- Results cached locally in `~/.claude/discord-bridge/guilds.json` and `~/.claude/discord-bridge/channels.json`.
+- Cache is auto-populated on first use, refreshable on demand.
+- Enables referring to channels by name instead of ID.
 
 ## Configuration
 
-All secrets and preferences live on the user's machine.
+All secrets and preferences live on the user's machine via environment variables.
 
-- Primary format: YAML (`config.yaml`, gitignored).
-- Fallback: environment variables for CI or minimal setups.
-- Values: Discord bot token, guild ID, proxy URL, shared secret.
-- Example config committed to the repo for easy onboarding.
+- `DISCORD_PROXY_URL` — proxy base URL
+- `DISCORD_PROXY_SECRET` — shared secret for proxy auth
+- `DISCORD_BOT_TOKEN` — Discord bot token
+- `DISCORD_CHANNEL_ID` — default channel ID
 
-The skill loads config, constructs requests to the proxy, and formats responses for display in the conversation.
+The skill reads env vars, constructs requests to the proxy, and formats responses for display in the conversation.
