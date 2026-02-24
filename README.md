@@ -2,6 +2,8 @@
 
 An MCP server that connects Claude Code to Discord — post messages, read channel activity, and discover channels. Runs locally via stdio, calls Discord API directly. No proxy or deployment needed.
 
+![Demo](README.gif)
+
 ## Tools
 
 | Tool | Description |
