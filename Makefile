@@ -1,30 +1,19 @@
-.PHONY: setup proxy-install proxy-dev proxy-deploy proxy-logs proxy-tail smoke clean
+.PHONY: setup build smoke clean
 
 # --- Setup ---
 
-setup: proxy-install ## Install all dependencies
+setup: ## Install dependencies
+	npm install
 
-# --- Proxy ---
+# --- Build ---
 
-proxy-install: ## Install proxy dependencies
-	cd proxy && npm install
-
-proxy-dev: ## Start proxy local dev server
-	cd proxy && npm run dev
-
-proxy-deploy: ## Deploy proxy to Cloudflare Workers
-	cd proxy && npm run deploy
-
-proxy-logs: ## Stream live logs from deployed proxy
-	cd proxy && npx wrangler tail
-
-proxy-tail: ## Stream local dev server logs (alias for dev)
-	cd proxy && npm run dev
+build: ## Compile TypeScript
+	npx tsc
 
 # --- Test ---
 
-smoke: ## Run smoke test (requires env vars set)
-	./test/smoke.sh
+smoke: build ## Run smoke test (requires env vars set)
+	npx tsx test/smoke.ts
 
 # --- Config ---
 
@@ -33,8 +22,8 @@ config: ## Create .env from example if it doesn't exist
 
 # --- Cleanup ---
 
-clean: ## Remove node_modules and build artifacts
-	rm -rf proxy/node_modules proxy/.wrangler
+clean: ## Remove build artifacts
+	rm -rf dist
 
 # --- Help ---
 
