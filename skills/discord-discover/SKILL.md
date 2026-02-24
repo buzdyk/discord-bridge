@@ -4,30 +4,20 @@ description: List Discord guilds and channels the bot has access to. Use when th
 allowed-tools: Bash, Read
 ---
 
-List guilds and channels the bot can access. Results are cached locally for use by other discord-bridge skills.
+List channels the bot can access in the configured guild. Results are cached locally for use by other discord-bridge skills.
 
 ## Required environment variables
 
 - `DISCORD_PROXY_URL` — the proxy base URL
 - `DISCORD_PROXY_SECRET` — shared secret for proxy auth
 - `DISCORD_BOT_TOKEN` — Discord bot token
-
-## Fetching guilds
-
-```bash
-mkdir -p ~/.claude/discord-bridge
-curl -s "${DISCORD_PROXY_URL}/api/guilds" \
-  -H "Authorization: Bearer ${DISCORD_PROXY_SECRET}" \
-  -H "X-Discord-Bot-Token: ${DISCORD_BOT_TOKEN}" \
-  > ~/.claude/discord-bridge/guilds.json
-```
+- `DISCORD_GUILD_ID` — the Discord guild (server) ID
 
 ## Fetching channels
 
-After fetching guilds, ask the user which guild (or use the only one if there's just one), then:
-
 ```bash
-curl -s "${DISCORD_PROXY_URL}/api/channels?guild_id=GUILD_ID" \
+mkdir -p ~/.claude/discord-bridge
+curl -s "${DISCORD_PROXY_URL}/api/channels?guild_id=${DISCORD_GUILD_ID}" \
   -H "Authorization: Bearer ${DISCORD_PROXY_SECRET}" \
   -H "X-Discord-Bot-Token: ${DISCORD_BOT_TOKEN}" \
   > ~/.claude/discord-bridge/channels.json
@@ -36,10 +26,7 @@ curl -s "${DISCORD_PROXY_URL}/api/channels?guild_id=GUILD_ID" \
 ## Display format
 
 ```
-Guilds:
-- Guild Name (id: 123456789)
-
-Channels in Guild Name:
+Channels (guild ${DISCORD_GUILD_ID}):
 - #general (id: 123456789, text)
 - #announcements (id: 987654321, announcement)
 ```

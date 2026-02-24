@@ -11,6 +11,7 @@ Post a message to a Discord channel.
 - `DISCORD_PROXY_URL` — the proxy base URL
 - `DISCORD_PROXY_SECRET` — shared secret for proxy auth
 - `DISCORD_BOT_TOKEN` — Discord bot token
+- `DISCORD_GUILD_ID` — the Discord guild (server) ID
 
 ## Channel resolution
 
@@ -20,16 +21,7 @@ If the cache file doesn't exist, fetch it first:
 
 ```bash
 mkdir -p ~/.claude/discord-bridge
-curl -s "${DISCORD_PROXY_URL}/api/guilds" \
-  -H "Authorization: Bearer ${DISCORD_PROXY_SECRET}" \
-  -H "X-Discord-Bot-Token: ${DISCORD_BOT_TOKEN}" \
-  > ~/.claude/discord-bridge/guilds.json
-```
-
-Then pick the first guild (or ask the user) and fetch channels:
-
-```bash
-curl -s "${DISCORD_PROXY_URL}/api/channels?guild_id=GUILD_ID" \
+curl -s "${DISCORD_PROXY_URL}/api/channels?guild_id=${DISCORD_GUILD_ID}" \
   -H "Authorization: Bearer ${DISCORD_PROXY_SECRET}" \
   -H "X-Discord-Bot-Token: ${DISCORD_BOT_TOKEN}" \
   > ~/.claude/discord-bridge/channels.json
