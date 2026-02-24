@@ -1,12 +1,22 @@
 {
+  "_comment": "Pick one env block below and paste it into 'env'. Delete the other.",
+
   "mcpServers": {
     "discord-bridge": {
       "command": "node",
       "args": ["dist/index.js"],
       "cwd": ".",
-      "env": {
+
+      "env (local mode)": {
         "DISCORD_BOT_TOKEN": "<your bot token>",
         "DISCORD_GUILD_ID": "<your server id>"
+      },
+
+      "env (proxy mode)": {
+        "DISCORD_MODE": "proxy",
+        "DISCORD_GUILD_ID": "<your server id>",
+        "DISCORD_PROXY_URL": "https://discord-bridge-proxy.<account>.workers.dev",
+        "DISCORD_PROXY_SECRET": "<shared secret>"
       }
     }
   }

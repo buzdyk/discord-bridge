@@ -1,4 +1,4 @@
-.PHONY: setup build smoke clean
+.PHONY: setup build smoke clean proxy-dev proxy-deploy
 
 # --- Setup ---
 
@@ -15,10 +15,13 @@ build: ## Compile TypeScript
 smoke: build ## Run smoke test (requires env vars set)
 	npx tsx test/smoke.ts
 
-# --- Config ---
+# --- Proxy ---
 
-config: ## Create .env from example if it doesn't exist
-	@test -f .env && echo ".env already exists" || (cp .env.example .env && echo "Created .env — fill in your values")
+proxy-dev: ## Start proxy worker locally (requires wrangler)
+	cd proxy && npm install && npx wrangler dev
+
+proxy-deploy: ## Deploy proxy worker to Cloudflare
+	cd proxy && npm install && npx wrangler deploy
 
 # --- Cleanup ---
 
